@@ -336,38 +336,42 @@
       "away": "Tindastóll",
       "home_score": 92,
       "away_score": 79
+    },
+    {
+      "date": "2026-12-03",
+      "venue": "Grindavík",
+      "home": "Grindavík",
+      "away": "Höttur",
+      "home_score": 97,
+      "away_score": 92
+    },
+    {
+      "date": "2026-12-03",
+      "venue": "Ásgarður",
+      "home": "Stjarnan",
+      "away": "Tindastóll",
+      "home_score": 102,
+      "away_score": 84
+    },
+    {
+      "date": "2026-12-03",
+      "venue": "Stapaskóli",
+      "home": "Njarðvík",
+      "away": "Álftanes",
+      "home_score": 82,
+      "away_score": 111
+    },
+    {
+      "date": "2026-12-03",
+      "venue": "Laugardalshöll",
+      "home": "Ármann",
+      "away": "Sindri",
+      "home_score": 99,
+      "away_score": 91
     }
   ],
   "fixtures": [
     {
-      "date": "2026-12-03",
-      "time": "19:15",
-      "venue": "Grindavík",
-      "home": "Grindavík",
-      "away": "Höttur"
-    },
-    {
-      "date": "2026-12-03",
-      "time": "19:15",
-      "venue": "Stapaskóli",
-      "home": "Njarðvík",
-      "away": "Álftanes"
-    },
-    {
-      "date": "2026-12-03",
-      "time": "19:15",
-      "venue": "Laugardalshöll",
-      "home": "Ármann",
-      "away": "Sindri"
-    },
-    {
-      "date": "2026-12-03",
-      "time": "19:15",
-      "venue": "Ásgarður",
-      "home": "Stjarnan",
-      "away": "Tindastóll"
-    },
-    {
       "date": "2026-12-04",
       "time": "19:00",
       "venue": "Valsheimili",
@@ -970,5 +974,5 @@
       "away": "Álftanes"
     }
   ],
-  "updated_at": "2026-11-20T22:36:09+00:00"
+  "updated_at": "2026-12-04T04:22:05+00:00"
 }
