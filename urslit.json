@@ -384,38 +384,42 @@
       "away": "ÍR",
       "home_score": 92,
       "away_score": 91
+    },
+    {
+      "date": "2026-12-10",
+      "venue": "Álftanes",
+      "home": "Álftanes",
+      "away": "Ármann",
+      "home_score": 101,
+      "away_score": 87
+    },
+    {
+      "date": "2026-12-10",
+      "venue": "Skógarsel",
+      "home": "ÍR",
+      "away": "Grindavík",
+      "home_score": 89,
+      "away_score": 95
+    },
+    {
+      "date": "2026-12-10",
+      "venue": "Egilsstaðir",
+      "home": "Höttur",
+      "away": "Njarðvík",
+      "home_score": 83,
+      "away_score": 84
+    },
+    {
+      "date": "2026-12-10",
+      "venue": "Keflavík",
+      "home": "Keflavík",
+      "away": "Valur",
+      "home_score": 90,
+      "away_score": 82
     }
   ],
   "fixtures": [
     {
-      "date": "2026-12-10",
-      "time": "19:15",
-      "venue": "Álftanes",
-      "home": "Álftanes",
-      "away": "Ármann"
-    },
-    {
-      "date": "2026-12-10",
-      "time": "19:15",
-      "venue": "Egilsstaðir",
-      "home": "Höttur",
-      "away": "Njarðvík"
-    },
-    {
-      "date": "2026-12-10",
-      "time": "19:15",
-      "venue": "Skógarsel",
-      "home": "ÍR",
-      "away": "Grindavík"
-    },
-    {
-      "date": "2026-12-10",
-      "time": "19:15",
-      "venue": "Keflavík",
-      "home": "Keflavík",
-      "away": "Valur"
-    },
-    {
       "date": "2026-12-11",
       "time": "19:00",
       "venue": "Höfn",
@@ -976,5 +980,5 @@
       "away": "Álftanes"
     }
   ],
-  "updated_at": "2026-12-04T22:32:05+00:00"
+  "updated_at": "2026-12-11T10:55:52+00:00"
 }
