@@ -147,14 +147,6 @@
     },
     {
       "date": "2026-10-29",
-      "venue": "Ásgarður",
-      "home": "Stjarnan",
-      "away": "ÍR",
-      "home_score": 102,
-      "away_score": 96
-    },
-    {
-      "date": "2026-10-29",
       "venue": "Keflavík",
       "home": "Keflavík",
       "away": "Höttur",
@@ -178,6 +170,14 @@
       "away_score": 102
     },
     {
+      "date": "2026-10-29",
+      "venue": "Ásgarður",
+      "home": "Stjarnan",
+      "away": "ÍR",
+      "home_score": 102,
+      "away_score": 96
+    },
+    {
       "date": "2026-10-30",
       "venue": "Valsheimili",
       "home": "Valur",
@@ -195,14 +195,6 @@
     },
     {
       "date": "2026-11-05",
-      "venue": "Varðarhöllin",
-      "home": "Höttur",
-      "away": "Tindastóll",
-      "home_score": 73,
-      "away_score": 80
-    },
-    {
-      "date": "2026-11-05",
       "venue": "Laugardalshöll",
       "home": "Ármann",
       "away": "Grindavík",
@@ -216,6 +208,14 @@
       "away": "KR",
       "home_score": 94,
       "away_score": 102
+    },
+    {
+      "date": "2026-11-05",
+      "venue": "Varðarhöllin",
+      "home": "Höttur",
+      "away": "Tindastóll",
+      "home_score": 73,
+      "away_score": 80
     },
     {
       "date": "2026-11-05",
@@ -291,14 +291,6 @@
     },
     {
       "date": "2026-11-19",
-      "venue": "Laugardalshöll",
-      "home": "Ármann",
-      "away": "Stjarnan",
-      "home_score": 95,
-      "away_score": 116
-    },
-    {
-      "date": "2026-11-19",
       "venue": "Álftanes",
       "home": "Álftanes",
       "away": "Grindavík",
@@ -320,6 +312,14 @@
       "away": "KR",
       "home_score": 76,
       "away_score": 88
+    },
+    {
+      "date": "2026-11-19",
+      "venue": "Laugardalshöll",
+      "home": "Ármann",
+      "away": "Stjarnan",
+      "home_score": 95,
+      "away_score": 116
     },
     {
       "date": "2026-11-20",
@@ -371,19 +371,19 @@
     },
     {
       "date": "2026-12-04",
-      "venue": "Meistaravellir",
-      "home": "KR",
-      "away": "Keflavík",
-      "home_score": 99,
-      "away_score": 73
-    },
-    {
-      "date": "2026-12-04",
       "venue": "Valsheimili",
       "home": "Valur",
       "away": "ÍR",
       "home_score": 92,
       "away_score": 91
+    },
+    {
+      "date": "2026-12-04",
+      "venue": "Meistaravellir",
+      "home": "KR",
+      "away": "Keflavík",
+      "home_score": 99,
+      "away_score": 73
     },
     {
       "date": "2026-12-10",
@@ -416,24 +416,26 @@
       "away": "Valur",
       "home_score": 90,
       "away_score": 82
+    },
+    {
+      "date": "2026-12-11",
+      "venue": "Höfn",
+      "home": "Sindri",
+      "away": "Stjarnan",
+      "home_score": 96,
+      "away_score": 99
+    },
+    {
+      "date": "2026-12-11",
+      "venue": "Sauðárkrókur",
+      "home": "Tindastóll",
+      "away": "KR",
+      "home_score": 83,
+      "away_score": 87
     }
   ],
   "fixtures": [
     {
-      "date": "2026-12-11",
-      "time": "19:00",
-      "venue": "Höfn",
-      "home": "Sindri",
-      "away": "Stjarnan"
-    },
-    {
-      "date": "2026-12-11",
-      "time": "19:30",
-      "venue": "Sauðárkrókur",
-      "home": "Tindastóll",
-      "away": "KR"
-    },
-    {
       "date": "2026-12-17",
       "time": "19:15",
       "venue": "Stapaskóli",
@@ -980,5 +982,5 @@
       "away": "Álftanes"
     }
   ],
-  "updated_at": "2026-12-11T10:55:52+00:00"
+  "updated_at": "2026-12-12T05:54:04+00:00"
 }
