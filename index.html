@@ -682,6 +682,38 @@
     color: var(--text); font-size: 13px; line-height: 1.5;
   }
   .config-warning code { background: #1A0D07; padding: 1px 5px; border-radius: 4px; }
+
+  /* --- Form liðs: síðustu 3 leikir (v1.51.0) --- */
+  .team-pick { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+  .team-pick:disabled { pointer-events: none; } /* svo músin/fingur greinist líka í lokuðum umferðum */
+  .form-dots { display: flex; justify-content: center; gap: 3px; margin-top: 4px; }
+  .form-dot {
+    width: 15px; height: 15px; border-radius: 4px; font-size: 9.5px; font-weight: 700; line-height: 15px;
+    text-align: center; color: #fff;
+  }
+  .form-dot.w { background: var(--teal); }
+  .form-dot.l { background: var(--danger); }
+  .form-dot.none { background: transparent; border: 1px dashed var(--line); color: transparent; }
+  #team-form-pop {
+    position: fixed; z-index: 9999; max-width: 290px; min-width: 220px; pointer-events: none;
+    background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: 10px;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.35); padding: 10px 12px; font-size: 12.5px;
+    opacity: 0; transform: translateY(4px); transition: opacity 0.12s ease, transform 0.12s ease;
+  }
+  #team-form-pop.show { opacity: 1; transform: none; }
+  #team-form-pop .tf-head { font-weight: 700; margin-bottom: 2px; }
+  #team-form-pop .tf-sub { color: var(--text-muted); font-size: 11px; margin-bottom: 7px; }
+  #team-form-pop .tf-row { display: grid; grid-template-columns: 18px 1fr auto; gap: 7px; align-items: center; padding: 3px 0; }
+  #team-form-pop .tf-row + .tf-row { border-top: 1px solid var(--line); }
+  #team-form-pop .tf-opp { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #team-form-pop .tf-meta { color: var(--text-muted); font-size: 10.5px; }
+  #team-form-pop .tf-score { font-variant-numeric: tabular-nums; font-weight: 600; text-align: right; }
+  #team-form-pop .tf-empty { color: var(--text-muted); }
+  #team-form-pop .tf-stats { margin-top: 8px; padding-top: 7px; border-top: 1px solid var(--line); display: grid; gap: 3px; }
+  #team-form-pop .tf-stat { display: flex; justify-content: space-between; gap: 10px; font-size: 11.5px; }
+  #team-form-pop .tf-stat span { color: var(--text-muted); }
+  #team-form-pop .tf-stat b { font-variant-numeric: tabular-nums; }
+  @media (prefers-reduced-motion: reduce) { #team-form-pop { transition: none; } }
 </style>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
@@ -695,8 +727,8 @@
 // dreift. Birtist sem lítið merki neðst t.v. og í console.log, svo hægt
 // sé að sjá strax hvaða útgáfu notandi er með (t.d. við villuleit).
 // Halda í takt við git tag (t.d. "git tag v1.28.0") og CHANGELOG.md.
-const APP_VERSION = "1.50.0";
-const APP_VERSION_DATE = "2026-12-04";
+const APP_VERSION = "1.52.0";
+const APP_VERSION_DATE = "2026-12-14";
 
 // Netfang sem notendur geta haft samband við, t.d. ef þeir komast ekki inn til að eyða aðgangi.
 // Birtist á innskráningarskjá (slóðin ...#eyda-adgangi) og í glugganum "Eyða aðgangi". Autt = ekki birt.
@@ -4226,6 +4258,180 @@ const SCHEDULE = {
   // --- leikjaspá helpers ---
   // Býr til innihald + liti fyrir team-pick hnapp: litamerki alltaf sýnilegt,
   // og bakgrunnslitur liðsins þegar hnappurinn er valinn (isActive).
+  // --- Form liðs: síðustu 3 leikir fyrir valinn leik (v1.51.0) ---
+  // Allir leikir (deild, bikar, Meistari meistaranna) sem eiga úrslit og fóru fram á undan leiknum
+  // sem verið er að giska á. Raðað eftir leiktíma; leikir án dagsetningar teljast elstir.
+  function playedGamesList() {
+    const out = [];
+    ["leg1", "leg2", "cup", "mm"].forEach(leg => {
+      (SCHEDULE[leg] || []).forEach((pairs, rIdx) => (pairs || []).forEach((p, gIdx) => {
+        if (!isRealPair(p)) return;
+        const id = gameId(leg, rIdx, gIdx);
+        const winner = effectiveResult(id);
+        if (!winner) return;
+        const sc = gameScores[id] || {};
+        out.push({ id, leg, p, winner, iso: p.date ? p.date + "T" + (p.time || "00:00") : "", sc });
+      }));
+    });
+    return out;
+  }
+  function pairForGameId(id) {
+    const m = /^(leg1|leg2|cup|mm)-r(\d+)-g(\d+)$/.exec(String(id));
+    if (!m) return null;
+    const pairs = (SCHEDULE[m[1]] || [])[Number(m[2])];
+    return pairs ? pairs[Number(m[3])] : null;
+  }
+  function teamFormBefore(team, forGameId, played) {
+    const p = pairForGameId(forGameId);
+    const cutoff = p && p.date ? p.date + "T" + (p.time || "00:00") : null;
+    const list = (played || playedGamesList()).filter(g =>
+      g.id !== forGameId && (g.p.home === team || g.p.away === team) && (!cutoff || g.iso < cutoff));
+    list.sort((a, b) => (a.iso < b.iso ? 1 : a.iso > b.iso ? -1 : 0));
+    const rows = list.map(g => {
+      const isHome = g.p.home === team;
+      const mine = isHome ? g.sc.home : g.sc.away;
+      const theirs = isHome ? g.sc.away : g.sc.home;
+      return {
+        opp: isHome ? g.p.away : g.p.home, isHome, won: g.winner === (isHome ? "home" : "away"),
+        score: (typeof mine === "number" && typeof theirs === "number") ? mine + "–" + theirs : "",
+        pf: typeof mine === "number" ? mine : null, pa: typeof theirs === "number" ? theirs : null,
+        date: g.p.date, leg: g.leg,
+      };
+    });
+    const league = rows.filter(r => r.leg === "leg1" || r.leg === "leg2");
+    const scored = rows.filter(r => r.pf !== null && r.pa !== null);
+    const avg = arr => arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : null;
+    return {
+      cutoff,
+      last: rows.slice(0, 3),
+      scoredN: scored.length,
+      avgFor: avg(scored.map(r => r.pf)),
+      avgAgainst: avg(scored.map(r => r.pa)),
+      hundredN: scored.filter(r => r.pf >= 100).length,
+      leagueW: league.filter(r => r.won).length,
+      leagueL: league.filter(r => !r.won).length,
+    };
+  }
+  function formDotsHtml(form) {
+    // Elsti leikur vinstra megin, nýjasti hægra megin (eins og venja er í formtöflum)
+    const last = form.last.slice().reverse();
+    let html = "";
+    for (let i = 0; i < 3 - last.length; i++) html += `<span class="form-dot none">&middot;</span>`;
+    last.forEach(r => { html += `<span class="form-dot ${r.won ? "w" : "l"}">${r.won ? "S" : "T"}</span>`; });
+    return `<span class="form-dots" aria-label="Síðustu 3 leikir: ${last.map(r => r.won ? "sigur" : "tap").join(", ") || "engir"}">${html}</span>`;
+  }
+  // Staða í deild fyrir leikinn (v1.52.0): sigrar, svo stigamismunur, svo skoruð stig.
+  // Athugið: opinbera taflan notar innbyrðis viðureignir þegar lið eru jöfn - þetta er nálgun.
+  function teamStandingBefore(team, cutoff, played) {
+    const tbl = {};
+    TEAMS.forEach(t => { tbl[t] = { t, w: 0, l: 0, diff: 0, pf: 0 }; });
+    (played || playedGamesList()).forEach(g => {
+      if (g.leg !== "leg1" && g.leg !== "leg2") return;
+      if (cutoff && !(g.iso < cutoff)) return;
+      const h = tbl[g.p.home], a = tbl[g.p.away];
+      if (!h || !a) return;
+      if (g.winner === "home") { h.w++; a.l++; } else { a.w++; h.l++; }
+      if (typeof g.sc.home === "number" && typeof g.sc.away === "number") {
+        h.diff += g.sc.home - g.sc.away; a.diff += g.sc.away - g.sc.home;
+        h.pf += g.sc.home; a.pf += g.sc.away;
+      }
+    });
+    if (!tbl[team] || tbl[team].w + tbl[team].l === 0) return null;
+    const list = Object.values(tbl);
+    list.sort((x, y) => (y.w - x.w) || (x.l - y.l) || (y.diff - x.diff) || (y.pf - x.pf));
+    return { pos: list.indexOf(tbl[team]) + 1, of: TEAMS.length };
+  }
+  function teamFormPopHtml(team, form) {
+    const legName = { cup: "Bikar", mm: "Meist. meist." };
+    const rows = form.last.length
+      ? form.last.map(r => `<div class="tf-row">
+          <span class="form-dot ${r.won ? "w" : "l"}">${r.won ? "S" : "T"}</span>
+          <span class="tf-opp">${r.isHome ? "v." : "@"} ${escapeHtml(r.opp)}
+            <span class="tf-meta">${r.date ? escapeHtml(fmtGameDate(r.date).slice(0, 6)) : ""}${legName[r.leg] ? " &middot; " + legName[r.leg] : ""}</span></span>
+          <span class="tf-score">${r.score || (r.won ? "Sigur" : "Tap")}</span>
+        </div>`).join("")
+      : `<div class="tf-empty">Engin úrslit skráð enn.</div>`;
+    const rec = (form.leagueW + form.leagueL) > 0 ? `Deildin fram að þessu: ${form.leagueW} sigrar &ndash; ${form.leagueL} töp` : "Síðustu 3 leikir";
+    const st = teamStandingBefore(team, form.cutoff);
+    const fmt1 = n => n.toLocaleString("is-IS", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    const stats = [];
+    if (st) stats.push(`<div class="tf-stat"><span>Sæti í deild</span><b>${st.pos}. af ${st.of}</b></div>`);
+    if (form.scoredN > 0) {
+      stats.push(`<div class="tf-stat"><span>Meðalstig skoruð</span><b>${fmt1(form.avgFor)}</b></div>`);
+      stats.push(`<div class="tf-stat"><span>Meðalstig fengin á sig</span><b>${fmt1(form.avgAgainst)}</b></div>`);
+      stats.push(`<div class="tf-stat"><span>100+ stig</span><b>${form.hundredN} af ${form.scoredN} leikjum</b></div>`);
+    }
+    const statsHtml = stats.length ? `<div class="tf-stats">${stats.join("")}</div>` : "";
+    return `<div class="tf-head">${escapeHtml(team)}</div><div class="tf-sub">${rec}</div>${rows}${statsHtml}`;
+  }
+  function setupTeamFormPopover() {
+    const pop = document.createElement("div");
+    pop.id = "team-form-pop";
+    pop.setAttribute("role", "tooltip");
+    document.body.appendChild(pop);
+    let currentBtn = null, pressTimer = null, suppressClick = false, startXY = null;
+
+    // Finnur liðshnapp undir bendlinum - líka óvirka hnappa í lokuðum umferðum (pointer-events: none)
+    function teamBtnAt(e) {
+      const t = e.target && e.target.closest ? e.target : null;
+      if (!t) return null;
+      const direct = t.closest(".team-pick[data-team]");
+      if (direct) return direct;
+      const row = t.closest(".game-row");
+      if (!row) return null;
+      return Array.from(row.querySelectorAll(".team-pick[data-team]")).find(b => {
+        const r = b.getBoundingClientRect();
+        return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+      }) || null;
+    }
+    function show(btn) {
+      const team = btn.getAttribute("data-team");
+      const gid = btn.getAttribute("data-game");
+      pop.innerHTML = teamFormPopHtml(team, teamFormBefore(team, gid));
+      currentBtn = btn;
+      pop.classList.add("show");
+      const r = btn.getBoundingClientRect();
+      const pw = pop.offsetWidth, ph = pop.offsetHeight;
+      let left = r.left + r.width / 2 - pw / 2;
+      left = Math.max(8, Math.min(left, window.innerWidth - pw - 8));
+      let top = r.top - ph - 8;
+      if (top < 8) top = r.bottom + 8;
+      pop.style.left = left + "px";
+      pop.style.top = top + "px";
+    }
+    function hide() { currentBtn = null; pop.classList.remove("show"); }
+
+    // Mús: sýna við yfirferð
+    document.addEventListener("pointermove", e => {
+      if (e.pointerType !== "mouse") return;
+      const btn = teamBtnAt(e);
+      if (btn === currentBtn) return;
+      if (btn) show(btn); else hide();
+    });
+    // Snerting: halda fingri inni (~0,45 sek) - opnar gluggann án þess að velja liðið
+    document.addEventListener("pointerdown", e => {
+      if (e.pointerType === "mouse") return;
+      const btn = teamBtnAt(e);
+      if (!btn) { hide(); return; }
+      startXY = [e.clientX, e.clientY];
+      clearTimeout(pressTimer);
+      pressTimer = setTimeout(() => { suppressClick = true; show(btn); }, 450);
+    });
+    document.addEventListener("pointermove", e => {
+      if (e.pointerType === "mouse" || !startXY) return;
+      if (Math.abs(e.clientX - startXY[0]) > 10 || Math.abs(e.clientY - startXY[1]) > 10) clearTimeout(pressTimer);
+    });
+    const endPress = () => { clearTimeout(pressTimer); startXY = null; };
+    document.addEventListener("pointerup", endPress);
+    document.addEventListener("pointercancel", endPress);
+    document.addEventListener("click", e => {
+      if (suppressClick) { suppressClick = false; e.stopPropagation(); e.preventDefault(); }
+    }, true);
+    document.addEventListener("contextmenu", e => { if (teamBtnAt(e)) e.preventDefault(); });
+    window.addEventListener("scroll", () => { if (currentBtn) hide(); }, { passive: true });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") hide(); });
+  }
+
   function teamPickHtml(name, isActive) {
     const c = TEAM_COLORS[name];
     const logo = TEAM_LOGOS[name];
@@ -4246,6 +4452,7 @@ const SCHEDULE = {
     const isSuperCup = leg === "mm";
     const isCup = leg === "cup";
     const editing = isAdmin && resultEntryMode[leg];
+    const playedForForm = editing ? null : playedGamesList();
     let html = "";
     const filterable = leg === "leg1" || leg === "leg2";
     let viewIdx = null; // null = allar umferðir
@@ -4442,12 +4649,14 @@ const SCHEDULE = {
         } else {
           const homePick = teamPickHtml(p.home, pick === "home");
           const awayPick = teamPickHtml(p.away, pick === "away");
+          const homeDots = formDotsHtml(teamFormBefore(p.home, id, playedForForm));
+          const awayDots = formDotsHtml(teamFormBefore(p.away, id, playedForForm));
           html += `
             ${gameMetaHtml}
             <div class="${rowClass}" data-game="${id}">
-              <button class="team-pick ${pick === "home" ? "selected" : ""} ${pick === "away" ? "dimmed" : ""}" data-side="home" data-game="${id}" ${pickDisabled}${homePick.style}>${homePick.html}</button>
+              <button class="team-pick ${pick === "home" ? "selected" : ""} ${pick === "away" ? "dimmed" : ""}" data-side="home" data-game="${id}" data-team="${escapeHtml(p.home)}" ${pickDisabled}${homePick.style}>${homePick.html}${homeDots}</button>
               <span class="vs">v.</span>
-              <button class="team-pick ${pick === "away" ? "selected" : ""} ${pick === "home" ? "dimmed" : ""}" data-side="away" data-game="${id}" ${pickDisabled}${awayPick.style}>${awayPick.html}</button>
+              <button class="team-pick ${pick === "away" ? "selected" : ""} ${pick === "home" ? "dimmed" : ""}" data-side="away" data-game="${id}" data-team="${escapeHtml(p.away)}" ${pickDisabled}${awayPick.style}>${awayPick.html}${awayDots}</button>
             </div>`;
         }
       });
@@ -6597,6 +6806,7 @@ const SCHEDULE = {
   });
 
   window.__gameInit = init;
+  setupTeamFormPopover();
   init();
 })();
 </script>
