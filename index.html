@@ -695,7 +695,7 @@
   .form-dot.l { background: var(--danger); }
   .form-dot.none { background: transparent; border: 1px dashed var(--line); color: transparent; }
   #team-form-pop {
-    position: fixed; z-index: 9999; max-width: 290px; min-width: 220px; pointer-events: none;
+    position: fixed; z-index: 9999; max-width: 290px; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.35; min-width: 220px; pointer-events: none;
     background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: 10px;
     box-shadow: 0 8px 28px rgba(0,0,0,0.35); padding: 10px 12px; font-size: 12.5px;
     opacity: 0; transform: translateY(4px); transition: opacity 0.12s ease, transform 0.12s ease;
@@ -727,7 +727,7 @@
 // dreift. Birtist sem lítið merki neðst t.v. og í console.log, svo hægt
 // sé að sjá strax hvaða útgáfu notandi er með (t.d. við villuleit).
 // Halda í takt við git tag (t.d. "git tag v1.28.0") og CHANGELOG.md.
-const APP_VERSION = "1.52.0";
+const APP_VERSION = "1.52.1";
 const APP_VERSION_DATE = "2026-12-14";
 
 // Netfang sem notendur geta haft samband við, t.d. ef þeir komast ekki inn til að eyða aðgangi.
@@ -4368,7 +4368,9 @@ const SCHEDULE = {
     const pop = document.createElement("div");
     pop.id = "team-form-pop";
     pop.setAttribute("role", "tooltip");
-    document.body.appendChild(pop);
+    // Verður að vera inni í #root: litabreytur (--surface o.fl.) og letur eru skilgreind þar
+    const host = () => document.getElementById("root") || document.body;
+    host().appendChild(pop);
     let currentBtn = null, pressTimer = null, suppressClick = false, startXY = null;
 
     // Finnur liðshnapp undir bendlinum - líka óvirka hnappa í lokuðum umferðum (pointer-events: none)
@@ -4387,6 +4389,7 @@ const SCHEDULE = {
     function show(btn) {
       const team = btn.getAttribute("data-team");
       const gid = btn.getAttribute("data-game");
+      if (pop.parentNode !== host()) host().appendChild(pop);
       pop.innerHTML = teamFormPopHtml(team, teamFormBefore(team, gid));
       currentBtn = btn;
       pop.classList.add("show");
