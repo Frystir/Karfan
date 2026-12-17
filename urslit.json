@@ -432,37 +432,41 @@
       "away": "KR",
       "home_score": 83,
       "away_score": 87
+    },
+    {
+      "date": "2026-12-17",
+      "venue": "Ljónagryfjan",
+      "home": "Njarðvík",
+      "away": "ÍR",
+      "home_score": 108,
+      "away_score": 91
+    },
+    {
+      "date": "2026-12-17",
+      "venue": "Laugardalshöll",
+      "home": "Ármann",
+      "away": "Höttur",
+      "home_score": 86,
+      "away_score": 98
+    },
+    {
+      "date": "2026-12-17",
+      "venue": "Höfn",
+      "home": "Sindri",
+      "away": "Álftanes",
+      "home_score": 81,
+      "away_score": 95
+    },
+    {
+      "date": "2026-12-17",
+      "venue": "Ásgarður",
+      "home": "Stjarnan",
+      "away": "KR",
+      "home_score": 94,
+      "away_score": 115
     }
   ],
   "fixtures": [
-    {
-      "date": "2026-12-17",
-      "time": "19:15",
-      "venue": "Stapaskóli",
-      "home": "Njarðvík",
-      "away": "ÍR"
-    },
-    {
-      "date": "2026-12-17",
-      "time": "19:15",
-      "venue": "Laugardalshöll",
-      "home": "Ármann",
-      "away": "Höttur"
-    },
-    {
-      "date": "2026-12-17",
-      "time": "19:15",
-      "venue": "Höfn",
-      "home": "Sindri",
-      "away": "Álftanes"
-    },
-    {
-      "date": "2026-12-17",
-      "time": "19:15",
-      "venue": "Ásgarður",
-      "home": "Stjarnan",
-      "away": "KR"
-    },
     {
       "date": "2026-12-18",
       "time": "19:00",
@@ -982,5 +986,5 @@
       "away": "Álftanes"
     }
   ],
-  "updated_at": "2026-12-12T05:54:04+00:00"
+  "updated_at": "2026-12-17T22:08:37+00:00"
 }
