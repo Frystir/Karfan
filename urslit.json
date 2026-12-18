@@ -464,24 +464,26 @@
       "away": "KR",
       "home_score": 94,
       "away_score": 115
+    },
+    {
+      "date": "2026-12-18",
+      "venue": "Valsheimili",
+      "home": "Valur",
+      "away": "Tindastóll",
+      "home_score": 98,
+      "away_score": 91
+    },
+    {
+      "date": "2026-12-18",
+      "venue": "Grindavík",
+      "home": "Grindavík",
+      "away": "Keflavík",
+      "home_score": 98,
+      "away_score": 96
     }
   ],
   "fixtures": [
     {
-      "date": "2026-12-18",
-      "time": "19:00",
-      "venue": "Valsheimili",
-      "home": "Valur",
-      "away": "Tindastóll"
-    },
-    {
-      "date": "2026-12-18",
-      "time": "19:30",
-      "venue": "Grindavík",
-      "home": "Grindavík",
-      "away": "Keflavík"
-    },
-    {
       "date": "2026-12-28",
       "time": "19:15",
       "venue": "Meistaravellir",
@@ -986,5 +988,5 @@
       "away": "Álftanes"
     }
   ],
-  "updated_at": "2026-12-17T22:08:37+00:00"
+  "updated_at": "2026-12-18T23:51:13+00:00"
 }
