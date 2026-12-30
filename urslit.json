@@ -512,24 +512,26 @@
       "away": "Ármann",
       "home_score": 93,
       "away_score": 79
+    },
+    {
+      "date": "2026-12-30",
+      "venue": "Varðarhöllin",
+      "home": "Höttur",
+      "away": "Sindri",
+      "home_score": 84,
+      "away_score": 78
+    },
+    {
+      "date": "2026-12-30",
+      "venue": "Keflavík",
+      "home": "Keflavík",
+      "away": "Njarðvík",
+      "home_score": 97,
+      "away_score": 101
     }
   ],
   "fixtures": [
     {
-      "date": "2026-12-30",
-      "time": "19:30",
-      "venue": "Egilsstaðir",
-      "home": "Höttur",
-      "away": "Sindri"
-    },
-    {
-      "date": "2026-12-30",
-      "time": "19:30",
-      "venue": "Keflavík",
-      "home": "Keflavík",
-      "away": "Njarðvík"
-    },
-    {
       "date": "2027-01-07",
       "time": "19:15",
       "venue": "Meistaravellir",
@@ -992,5 +994,5 @@
       "away": "Álftanes"
     }
   ],
-  "updated_at": "2026-12-29T23:41:56+00:00"
+  "updated_at": "2026-12-30T23:39:41+00:00"
 }
